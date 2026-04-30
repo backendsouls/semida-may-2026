@@ -115,12 +115,12 @@
                     headers: { 'X-Requested-With': 'XMLHttpRequest' }
                 });
                 
-                // We'll assume the view redirects or returns something. 
-                // For better UX, we'll check if the response is ok.
-                if (response.ok) {
-                    showAlert(`Successfully triggered ${service}!`, 'success');
+                const data = await response.json();
+                
+                if (response.ok && data.status === 'success') {
+                    showAlert(data.message || `Successfully triggered ${service}!`, 'success');
                 } else {
-                    showAlert(`Failed to trigger ${service}.`, 'danger');
+                    showAlert(data.message || `Failed to trigger ${service}.`, 'danger');
                 }
             } catch (error) {
                 showAlert(`Error: ${error.message}`, 'danger');

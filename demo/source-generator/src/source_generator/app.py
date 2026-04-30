@@ -51,7 +51,7 @@ async def generate_logs():
     filepath = os.path.join(SOURCES_DIR, filename)
     
     logs = []
-    for _ in range(50):
+    for _ in range(500):
         user = random.choice(USERS)
         action = random.choice(ACTIONS)
         resource = random.choice(RESOURCES)

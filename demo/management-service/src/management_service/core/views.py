@@ -24,11 +24,13 @@ async def trigger_generator(request):
     success = False
     message = ""
     try:
-        async with httpx.AsyncClient() as client:
+        # Increase timeout as file is now 10x larger
+        async with httpx.AsyncClient(timeout=30.0) as client:
             response = await client.post(url)
             if response.status_code < 400:
                 success = True
-                message = "Source Generator executed successfully!"
+                data = response.json()
+                message = f"Source Generator executed successfully! Generated {data.get('count')} logs."
             else:
                 message = f"Source Generator failed: {response.status_code}"
     except Exception as e:
