@@ -9,7 +9,8 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Data API")
 
-GOLD_DIR = "../.data/gold"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+GOLD_DIR = os.path.join(BASE_DIR, ".data", "gold")
 GOLD_FILE = os.path.join(GOLD_DIR, "rbac_role_summary.csv")
 
 @app.get("/audit/summary")

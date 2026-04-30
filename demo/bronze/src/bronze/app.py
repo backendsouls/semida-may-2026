@@ -11,8 +11,10 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Bronze Service")
 
-BRONZE_DIR = "../.data/bronze"
-SILVER_URL = "http://localhost:8002/trigger"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+BRONZE_DIR = os.path.join(BASE_DIR, ".data", "bronze")
+SOURCES_DIR = os.path.join(BASE_DIR, ".data", "sources")
+SILVER_URL = os.getenv("SILVER_URL", "http://localhost:8002/trigger")
 
 class TriggerMessage(BaseModel):
     source_path: str
@@ -24,9 +26,9 @@ async def process_bronze(source_path: str):
     try:
         if source_path == "manual":
             # Pick the latest .log file from sources
-            list_of_files = glob.glob('../.data/sources/*.log')
+            list_of_files = glob.glob(os.path.join(SOURCES_DIR, "*.log"))
             if not list_of_files:
-                logger.error("No source logs found for manual trigger")
+                logger.error(f"No source logs found in {SOURCES_DIR}")
                 return
             source_path = max(list_of_files, key=os.path.getctime)
             logger.info(f"Manual trigger: processing latest file {source_path}")

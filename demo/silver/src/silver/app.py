@@ -11,8 +11,10 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Silver Service")
 
-SILVER_DIR = "../.data/silver"
-GOLD_URL = "http://localhost:8003/trigger"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+SILVER_DIR = os.path.join(BASE_DIR, ".data", "silver")
+BRONZE_DIR = os.path.join(BASE_DIR, ".data", "bronze")
+GOLD_URL = os.getenv("GOLD_URL", "http://localhost:8003/trigger")
 
 class SilverTrigger(BaseModel):
     bronze_path: str
@@ -24,9 +26,9 @@ async def process_silver(bronze_path: str):
     try:
         if bronze_path == "manual":
             # Pick the latest .csv file from bronze
-            list_of_files = glob.glob('../.data/bronze/*.csv')
+            list_of_files = glob.glob(os.path.join(BRONZE_DIR, "*.csv"))
             if not list_of_files:
-                logger.error("No bronze data found for manual trigger")
+                logger.error(f"No bronze data found in {BRONZE_DIR}")
                 return
             bronze_path = max(list_of_files, key=os.path.getctime)
             logger.info(f"Manual trigger: processing latest file {bronze_path}")

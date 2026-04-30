@@ -10,7 +10,9 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Gold Service")
 
-GOLD_DIR = "../.data/gold"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+GOLD_DIR = os.path.join(BASE_DIR, ".data", "gold")
+SILVER_DIR = os.path.join(BASE_DIR, ".data", "silver")
 
 class GoldTrigger(BaseModel):
     silver_path: str
@@ -22,9 +24,9 @@ async def process_gold(silver_path: str):
     try:
         if silver_path == "manual":
             # Pick the latest .csv file from silver
-            list_of_files = glob.glob('../.data/silver/*.csv')
+            list_of_files = glob.glob(os.path.join(SILVER_DIR, "*.csv"))
             if not list_of_files:
-                logger.error("No silver data found for manual trigger")
+                logger.error(f"No silver data found in {SILVER_DIR}")
                 return
             silver_path = max(list_of_files, key=os.path.getctime)
             logger.info(f"Manual trigger: processing latest file {silver_path}")
