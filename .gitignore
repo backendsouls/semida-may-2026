@@ -12,3 +12,4 @@ __pycache__/
 *$py.class
 .env
 .python-version
+.idea/
