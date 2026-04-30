@@ -10,14 +10,25 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Gold Service")
 
-GOLD_DIR = "../data/gold"
+GOLD_DIR = "../.data/gold"
 
 class GoldTrigger(BaseModel):
     silver_path: str
 
+import glob
+
 async def process_gold(silver_path: str):
     logger.info(f"Aggregating {silver_path} to Gold")
     try:
+        if silver_path == "manual":
+            # Pick the latest .csv file from silver
+            list_of_files = glob.glob('../data/silver/*.csv')
+            if not list_of_files:
+                logger.error("No silver data found for manual trigger")
+                return
+            silver_path = max(list_of_files, key=os.path.getctime)
+            logger.info(f"Manual trigger: processing latest file {silver_path}")
+
         df = pd.read_csv(silver_path)
         
         # Aggregation 1: Access counts and denials per Role

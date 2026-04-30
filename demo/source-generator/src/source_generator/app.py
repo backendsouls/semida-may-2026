@@ -1,13 +1,18 @@
 import json
-import httpx
-import asyncio
 import os
 import random
 import socket
+import logging
 from datetime import datetime
+from fastapi import FastAPI
+import uvicorn
 
-MANAGEMENT_URL = "http://localhost:8000/new-data"
-SOURCES_DIR = "../data/sources"
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+app = FastAPI(title="Source Generator Service")
+
+SOURCES_DIR = "../.data/sources"
 
 USERS = [
     {"id": "u101", "role": "admin"},
@@ -36,7 +41,9 @@ def generate_bunyan_log(user, action, resource, status):
         "status": status
     }
 
+@app.post("/generate")
 async def generate_logs():
+    logger.info("Generating new batch of logs...")
     os.makedirs(SOURCES_DIR, exist_ok=True)
     
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -49,7 +56,6 @@ async def generate_logs():
         action = random.choice(ACTIONS)
         resource = random.choice(RESOURCES)
         
-        # Guest cannot access prod or delete
         status = "success"
         if user["role"] == "guest" and action in ["delete_resource", "access_resource"]:
             status = "denied"
@@ -62,19 +68,13 @@ async def generate_logs():
         for log in logs:
             f.write(json.dumps(log) + "\n")
             
-    print(f"Generated {filepath}")
-    
-    # Notify management service
-    async with httpx.AsyncClient() as client:
-        try:
-            abs_path = os.path.abspath(filepath)
-            response = await client.post(MANAGEMENT_URL, json={
-                "source_path": abs_path,
-                "message": f"Generated new RBAC logs: {filename}"
-            })
-            print(f"Management service notified: {response.status_code}")
-        except Exception as e:
-            print(f"Failed to notify management service: {e}")
+    logger.info(f"Generated {filepath}")
+    return {
+        "status": "success",
+        "filename": filename,
+        "path": os.path.abspath(filepath),
+        "count": len(logs)
+    }
 
 if __name__ == "__main__":
-    asyncio.run(generate_logs())
+    uvicorn.run(app, host="0.0.0.0", port=8005)

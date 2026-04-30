@@ -4,49 +4,62 @@
     <title>Medallion Management</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <style>
-        body { background-color: #121212; color: #e0e0e0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .card { background-color: #1e1e1e; border: 1px solid #333; margin-bottom: 20px; }
-        .btn-custom { width: 100%; margin-bottom: 10px; }
+        body { background-color: #121212; color: #f0f0f0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { background-color: #1e1e1e; border: 1px solid #333; margin-bottom: 20px; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); border-color: #555; }
+        .card h3 { color: #ffffff; }
+        .card .description { color: #bbbbbb; margin-bottom: 15px; }
+        .btn-custom { width: 100%; margin-bottom: 10px; position: relative; }
         .header { padding: 40px 0; border-bottom: 1px solid #333; margin-bottom: 40px; }
-        .status-badge { font-size: 0.8em; padding: 5px 10px; border-radius: 20px; }
+        .header p { color: #aaaaaa; }
+        
+        /* Spinner styling */
+        .spinner-border-sm { display: none; margin-right: 5px; }
+        .loading .spinner-border-sm { display: inline-block; }
+        .loading .btn-text { display: none; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header text-center">
             <h1>Medallion Pipeline Management</h1>
-            <p class="text-muted">Manually trigger each stage of the data architecture</p>
+            <p class="description">Manually trigger each stage of the data architecture</p>
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            {% endfor %}
-        {% endif %}
+        <div id="alert-container"></div>
 
         <div class="row">
             <div class="col-md-4">
                 <div class="card p-4">
                     <h3>1. Data Generation</h3>
-                    <p class="text-muted">Simulate RBAC Bunyan logs.</p>
-                    <a href="{% url 'trigger_generator' %}" class="btn btn-primary btn-custom">Trigger Source Generator</a>
+                    <p class="description">Simulate RBAC Bunyan logs via FastAPI.</p>
+                    <button onclick="triggerService('generator', this)" class="btn btn-primary btn-custom">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="btn-text">Trigger Source Generator</span>
+                        <span class="loading-text" style="display:none">Generating...</span>
+                    </button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card p-4">
                     <h3>2. Bronze Layer</h3>
-                    <p class="text-muted">Raw ingestion to storage.</p>
-                    <a href="{% url 'trigger_service' 'bronze' %}" class="btn btn-warning btn-custom">Trigger Bronze</a>
+                    <p class="description">Raw ingestion to storage.</p>
+                    <button onclick="triggerService('bronze', this)" class="btn btn-warning btn-custom">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="btn-text">Trigger Bronze</span>
+                        <span class="loading-text" style="display:none">Processing...</span>
+                    </button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card p-4">
                     <h3>3. Silver Layer</h3>
-                    <p class="text-muted">Cleaning and refining data.</p>
-                    <a href="{% url 'trigger_service' 'silver' %}" class="btn btn-info btn-custom">Trigger Silver</a>
+                    <p class="description">Cleaning and refining data.</p>
+                    <button onclick="triggerService('silver', this)" class="btn btn-info btn-custom">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="btn-text">Trigger Silver</span>
+                        <span class="loading-text" style="display:none">Refining...</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -55,20 +68,86 @@
             <div class="col-md-4">
                 <div class="card p-4">
                     <h3>4. Gold Layer</h3>
-                    <p class="text-muted">Business level aggregation.</p>
-                    <a href="{% url 'trigger_service' 'gold' %}" class="btn btn-success btn-custom">Trigger Gold</a>
+                    <p class="description">Business level aggregation.</p>
+                    <button onclick="triggerService('gold', this)" class="btn btn-success btn-custom">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="btn-text">Trigger Gold</span>
+                        <span class="loading-text" style="display:none">Aggregating...</span>
+                    </button>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="card p-4">
                     <h3>5. Data API</h3>
-                    <p class="text-muted">Check service availability.</p>
-                    <a href="{% url 'trigger_service' 'api' %}" class="btn btn-secondary btn-custom">Check API Status</a>
+                    <p class="description">Check service availability.</p>
+                    <button onclick="triggerService('api', this)" class="btn btn-secondary btn-custom">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        <span class="btn-text">Check API Status</span>
+                        <span class="loading-text" style="display:none">Checking...</span>
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
+    <script>
+        async function triggerService(service, btn) {
+            const btnText = btn.querySelector('.btn-text');
+            const loadingText = btn.querySelector('.loading-text');
+            const spinner = btn.querySelector('.spinner-border');
+            const alertContainer = document.getElementById('alert-container');
+
+            // Set loading state
+            btn.disabled = true;
+            btnText.style.display = 'none';
+            loadingText.style.display = 'inline-block';
+            spinner.style.display = 'inline-block';
+
+            let url = '';
+            if (service === 'generator') {
+                url = "{% url 'trigger_generator' %}";
+            } else {
+                url = "{% url 'trigger_service' 'PLACEHOLDER' %}".replace('PLACEHOLDER', service);
+            }
+
+            try {
+                const response = await fetch(url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                
+                // We'll assume the view redirects or returns something. 
+                // For better UX, we'll check if the response is ok.
+                if (response.ok) {
+                    showAlert(`Successfully triggered ${service}!`, 'success');
+                } else {
+                    showAlert(`Failed to trigger ${service}.`, 'danger');
+                }
+            } catch (error) {
+                showAlert(`Error: ${error.message}`, 'danger');
+            } finally {
+                // Reset button state
+                btn.disabled = false;
+                btnText.style.display = 'inline-block';
+                loadingText.style.display = 'none';
+                spinner.style.display = 'none';
+            }
+        }
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.role = 'alert';
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-alert="alert" aria-label="Close" onclick="this.parentElement.remove()"></button>
+            `;
+            container.appendChild(alert);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => alert.remove(), 5000);
+        }
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

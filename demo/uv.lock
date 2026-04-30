@@ -476,14 +476,18 @@ name = "source-generator"
 version = "0.1.0"
 source = { virtual = "source-generator" }
 dependencies = [
+    { name = "fastapi" },
     { name = "httpx" },
     { name = "pandas" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", specifier = ">=0.136.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pandas", specifier = ">=3.0.2" },
+    { name = "uvicorn", specifier = ">=0.46.0" },
 ]
 
 [[package]]

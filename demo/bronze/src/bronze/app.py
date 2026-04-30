@@ -17,9 +17,20 @@ SILVER_URL = "http://localhost:8002/trigger"
 class TriggerMessage(BaseModel):
     source_path: str
 
+import glob
+
 async def process_bronze(source_path: str):
     logger.info(f"Ingesting {source_path} to Bronze")
     try:
+        if source_path == "manual":
+            # Pick the latest .log file from sources
+            list_of_files = glob.glob('../.data/sources/*.log')
+            if not list_of_files:
+                logger.error("No source logs found for manual trigger")
+                return
+            source_path = max(list_of_files, key=os.path.getctime)
+            logger.info(f"Manual trigger: processing latest file {source_path}")
+
         # Bunyan logs are line-delimited JSON
         df = pd.read_json(source_path, lines=True)
         
@@ -30,15 +41,9 @@ async def process_bronze(source_path: str):
         bronze_path = os.path.join(BRONZE_DIR, filename)
         
         os.makedirs(BRONZE_DIR, exist_ok=True)
-        # We can still use CSV for internal tiers or keep JSON. 
-        # CSV is fine for this demo's simplicity.
         df.to_csv(bronze_path, index=False)
         logger.info(f"Saved to {bronze_path}")
         
-        # Trigger Silver
-        async with httpx.AsyncClient() as client:
-            await client.post(SILVER_URL, json={"bronze_path": os.path.abspath(bronze_path)})
-            
     except Exception as e:
         logger.error(f"Bronze processing failed: {e}")
 

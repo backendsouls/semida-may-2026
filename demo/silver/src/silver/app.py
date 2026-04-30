@@ -11,15 +11,26 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Silver Service")
 
-SILVER_DIR = "../data/silver"
+SILVER_DIR = "../.data/silver"
 GOLD_URL = "http://localhost:8003/trigger"
 
 class SilverTrigger(BaseModel):
     bronze_path: str
 
+import glob
+
 async def process_silver(bronze_path: str):
     logger.info(f"Refining {bronze_path} to Silver")
     try:
+        if bronze_path == "manual":
+            # Pick the latest .csv file from bronze
+            list_of_files = glob.glob('../data/bronze/*.csv')
+            if not list_of_files:
+                logger.error("No bronze data found for manual trigger")
+                return
+            bronze_path = max(list_of_files, key=os.path.getctime)
+            logger.info(f"Manual trigger: processing latest file {bronze_path}")
+
         df = pd.read_csv(bronze_path)
         
         # Refining: Parse timestamps and filter columns
@@ -39,10 +50,6 @@ async def process_silver(bronze_path: str):
         df.to_csv(silver_path, index=False)
         logger.info(f"Saved to {silver_path}")
         
-        # Trigger Gold
-        async with httpx.AsyncClient() as client:
-            await client.post(GOLD_URL, json={"silver_path": os.path.abspath(silver_path)})
-            
     except Exception as e:
         logger.error(f"Silver processing failed: {e}")
 
