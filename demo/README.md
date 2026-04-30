@@ -35,6 +35,8 @@ The dashboard will be available at [http://localhost:8000](http://localhost:8000
 
 ## Running Locally (Manually)
 
+### 1. Initialize the Management Service (Django Migrations)
+
 The management service requires a local SQLite database to handle session and message data.
 
 ```bash
@@ -87,7 +89,7 @@ uv run python src/source_generator/app.py
 ## Usage Guide
 
 1.  **Access the Dashboard**: Open [http://localhost:8000](http://localhost:8000) in your browser.
-2.  **Generate Logs**: Click **"Trigger Source Generator"**. This will create a new Bunyan log file in `demo/data/sources/`.
+2.  **Generate Logs**: Click **"Trigger Source Generator"**. This will create a new Bunyan log file in `demo/.data/sources/`.
 3.  **Process Data**:
     - Click **"Trigger Bronze"** to move data to the Bronze layer.
     - Click **"Trigger Silver"** to clean the data.

@@ -1,6 +1,8 @@
 services:
   management-service:
-    build: ./management-service
+    build:
+      context: .
+      dockerfile: ./management-service/Dockerfile
     ports:
       - "8000:8000"
     environment:
@@ -13,35 +15,45 @@ services:
       - ./.data:/app/.data
 
   source-generator:
-    build: ./source-generator
+    build:
+      context: .
+      dockerfile: ./source-generator/Dockerfile
     ports:
       - "8005:8005"
     volumes:
       - ./.data:/app/.data
 
   bronze:
-    build: ./bronze
+    build:
+      context: .
+      dockerfile: ./bronze/Dockerfile
     ports:
       - "8001:8001"
     volumes:
       - ./.data:/app/.data
 
   silver:
-    build: ./silver
+    build:
+      context: .
+      dockerfile: ./silver/Dockerfile
     ports:
       - "8002:8002"
     volumes:
       - ./.data:/app/.data
 
   gold:
-    build: ./gold
+    build:
+      context: .
+      dockerfile: ./gold/Dockerfile
     ports:
       - "8003:8003"
     volumes:
       - ./.data:/app/.data
 
   api:
-    build: ./api
+    build:
+      context: .
+      dockerfile: ./api/Dockerfile
     ports:
       - "8004:8004"
     volumes:
