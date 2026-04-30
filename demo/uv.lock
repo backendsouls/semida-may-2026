@@ -84,14 +84,18 @@ name = "bronze"
 version = "0.1.0"
 source = { virtual = "bronze" }
 dependencies = [
+    { name = "fastapi" },
     { name = "httpx" },
     { name = "pandas" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", specifier = ">=0.136.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pandas", specifier = ">=3.0.2" },
+    { name = "uvicorn", specifier = ">=0.46.0" },
 ]
 
 [[package]]
@@ -159,14 +163,18 @@ name = "gold"
 version = "0.1.0"
 source = { virtual = "gold" }
 dependencies = [
+    { name = "fastapi" },
     { name = "httpx" },
     { name = "pandas" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", specifier = ">=0.136.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pandas", specifier = ">=3.0.2" },
+    { name = "uvicorn", specifier = ">=0.46.0" },
 ]
 
 [[package]]
@@ -452,14 +460,18 @@ name = "silver"
 version = "0.1.0"
 source = { virtual = "silver" }
 dependencies = [
+    { name = "fastapi" },
     { name = "httpx" },
     { name = "pandas" },
+    { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", specifier = ">=0.136.1" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "pandas", specifier = ">=3.0.2" },
+    { name = "uvicorn", specifier = ">=0.46.0" },
 ]
 
 [[package]]

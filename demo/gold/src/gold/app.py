@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Gold Service")
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 GOLD_DIR = os.path.join(BASE_DIR, ".data", "gold")
 SILVER_DIR = os.path.join(BASE_DIR, ".data", "silver")
 

@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Bronze Service")
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 BRONZE_DIR = os.path.join(BASE_DIR, ".data", "bronze")
 SOURCES_DIR = os.path.join(BASE_DIR, ".data", "sources")
 SILVER_URL = os.getenv("SILVER_URL", "http://localhost:8002/trigger")

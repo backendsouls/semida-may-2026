@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Source Generator Service")
 
-SOURCES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), ".data", "sources")
+SOURCES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))), ".data", "sources")
 
 USERS = [
     {"id": "u101", "role": "admin"},
