@@ -7,11 +7,11 @@ import subprocess
 
 # Service URLs
 SERVICES = {
-    "generator": "http://localhost:8005/generate",
-    "bronze": "http://localhost:8001/trigger",
-    "silver": "http://localhost:8002/trigger",
-    "gold": "http://localhost:8003/trigger",
-    "api": "http://localhost:8004/status",
+    "generator": os.getenv("GENERATOR_URL", "http://localhost:8005/generate"),
+    "bronze": os.getenv("BRONZE_URL", "http://localhost:8001/trigger"),
+    "silver": os.getenv("SILVER_URL", "http://localhost:8002/trigger"),
+    "gold": os.getenv("GOLD_URL", "http://localhost:8003/trigger"),
+    "api": os.getenv("API_URL", "http://localhost:8004/status"),
 }
 
 def index(request):

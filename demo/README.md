@@ -20,9 +20,20 @@ This demo implements a functional, asynchronous medallion architecture pipeline 
 
 ---
 
-## Setup & Execution
+## Running with Docker Compose
 
-### 1. Initialize the Management Service (Django Migrations)
+If you have Docker installed, you can run all services with a single command:
+
+```bash
+cd demo
+docker compose up --build
+```
+
+The dashboard will be available at [http://localhost:8000](http://localhost:8000).
+
+---
+
+## Running Locally (Manually)
 
 The management service requires a local SQLite database to handle session and message data.
 

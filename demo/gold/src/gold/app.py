@@ -22,7 +22,7 @@ async def process_gold(silver_path: str):
     try:
         if silver_path == "manual":
             # Pick the latest .csv file from silver
-            list_of_files = glob.glob('../data/silver/*.csv')
+            list_of_files = glob.glob('../.data/silver/*.csv')
             if not list_of_files:
                 logger.error("No silver data found for manual trigger")
                 return

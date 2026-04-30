@@ -6,3 +6,9 @@ dist/
 demo/.data/
 *.sqlite3
 __pycache__/
+.venv/
+.uv/
+*.py[cod]
+*$py.class
+.env
+.python-version

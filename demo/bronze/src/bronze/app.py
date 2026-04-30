@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Bronze Service")
 
-BRONZE_DIR = "../data/bronze"
+BRONZE_DIR = "../.data/bronze"
 SILVER_URL = "http://localhost:8002/trigger"
 
 class TriggerMessage(BaseModel):

@@ -1,0 +1,48 @@
+services:
+  management-service:
+    build: ./management-service
+    ports:
+      - "8000:8000"
+    environment:
+      - GENERATOR_URL=http://source-generator:8005/generate
+      - BRONZE_URL=http://bronze:8001/trigger
+      - SILVER_URL=http://silver:8002/trigger
+      - GOLD_URL=http://gold:8003/trigger
+      - API_URL=http://api:8004/status
+    volumes:
+      - ./.data:/app/.data
+
+  source-generator:
+    build: ./source-generator
+    ports:
+      - "8005:8005"
+    volumes:
+      - ./.data:/app/.data
+
+  bronze:
+    build: ./bronze
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./.data:/app/.data
+
+  silver:
+    build: ./silver
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./.data:/app/.data
+
+  gold:
+    build: ./gold
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./.data:/app/.data
+
+  api:
+    build: ./api
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./.data:/app/.data

@@ -24,7 +24,7 @@ async def process_silver(bronze_path: str):
     try:
         if bronze_path == "manual":
             # Pick the latest .csv file from bronze
-            list_of_files = glob.glob('../data/bronze/*.csv')
+            list_of_files = glob.glob('../.data/bronze/*.csv')
             if not list_of_files:
                 logger.error("No bronze data found for manual trigger")
                 return
