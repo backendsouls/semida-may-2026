@@ -9,13 +9,17 @@ import 'reveal.js/theme/black.css';
 import 'reveal.js/plugin/highlight/monokai.css';
 import './style.css';
 
-const slideFiles = import.meta.glob('../slides/*.md', { query: '?url', eager: true });
+const slideFiles = import.meta.glob('../slides/**/*.md', { query: '?url', eager: true });
 
 async function initPresentation() {
+    const lang = localStorage.getItem('presentation-lang') || 'en';
     const container = document.getElementById('slides-container');
     container.innerHTML = ''; 
 
-    const sortedPaths = Object.keys(slideFiles).sort();
+    // Filter and sort slides for the selected language
+    const sortedPaths = Object.keys(slideFiles)
+        .filter(path => path.includes(`/slides/${lang}/`))
+        .sort();
 
     for (const path of sortedPaths) {
         const url = slideFiles[path].default;
@@ -55,6 +59,13 @@ async function initPresentation() {
 
     deck.initialize();
 }
+
+window.switchLanguage = (lang) => {
+    localStorage.setItem('presentation-lang', lang);
+    window.location.reload();
+};
+
+initPresentation();
 
 function runMedallionAnimation(slide) {
     const getEl = (sel) => slide.querySelector(sel);
