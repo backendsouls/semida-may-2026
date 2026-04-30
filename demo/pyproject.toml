@@ -1,0 +1,2 @@
+[tool.uv.workspace]
+members = ["source-generator", "bronze", "silver", "gold", "api", "management-service"]

@@ -1,14 +1,18 @@
 # Demonstração ao Vivo
-## Arquitetura Medalhão Aplicada
+## Medallion Architecture Aplicada
 
-- **Configuração**: Ambiente Spark com Delta Lake
-- **Fluxo de Trabalho**:
-    1. Ingestão de CSV/JSON para **Bronze**
-    2. Aplicação de Esquema e Limpeza para **Silver**
-    3. Materialização de Métricas de Negócio para **Gold**
+- **Workspace**: Microserviços Python usando `uv`
+- **Fonte de Dados**: Logs de Auditoria RBAC (**formato Bunyan**)
+- **Serviços**:
+    - `source-generator`: Produção de logs RBAC (JSON)
+    - `management-service`: Orquestração de workflow (Async/REST)
+    - `bronze`, `silver`, `gold`: Processamento de auditoria sequencial
+    - `api`: Serviço de métricas de segurança
 
 ---
 
-## Demo: Viagem no Tempo & ACID
-- Demonstrando uma reversão (rollback) após uma escrita com falha.
-- Consultando versões históricas da tabela Silver.
+## Fluxo da Demonstração
+1. **Gatilho**: `source-generator` cria um log Bunyan e notifica o `management`.
+2. **Orquestração**: `management` aciona o serviço `bronze`.
+3. **Propagação**: Os dados fluem pela `silver` (limpeza) até a `gold` (agregação de auditoria).
+4. **Consumo**: Insights de segurança servidos via `api`.
