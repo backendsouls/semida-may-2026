@@ -1,2 +1,14 @@
 [tool.uv.workspace]
-members = ["source-generator", "bronze", "silver", "gold", "api", "management-service"]
+members = [
+    "source-generator",
+    "data-handoff",
+    "bronze",
+    "silver",
+    "gold",
+    "api",
+    "management-service",
+    "medallion-core"
+]
+
+[tool.uv.sources]
+medallion-core = { workspace = true }

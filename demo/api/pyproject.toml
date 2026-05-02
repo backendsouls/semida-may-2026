@@ -6,7 +6,11 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.136.1",
-    "pandas>=3.0.2",
+    "duckdb>=1.1.0",
     "pydantic>=2.13.3",
+    "sqlalchemy>=2.0.38",
     "uvicorn>=0.46.0",
 ]
+
+[tool.uv.sources]
+medallion-core = { workspace = true }

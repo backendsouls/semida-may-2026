@@ -1,16 +1,10 @@
-FROM python:3.12-slim
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+FROM medallion-pipeline-base
 
-WORKDIR /app
-
-# Copy workspace configuration
-COPY pyproject.toml uv.lock ./
-
-# Copy the specific package
+# Copy the specific package and shared core
+COPY medallion-core ./medallion-core
 COPY silver ./silver
 
-# Install dependencies for this package
-RUN uv sync --frozen --package silver
+ENV PYTHONPATH=/app/silver/src/silver:/app/medallion-core/src
 
 EXPOSE 8002
-CMD ["uv", "run", "--package", "silver", "python", "silver/src/silver/app.py"]
+CMD ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8002"]

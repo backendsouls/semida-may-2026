@@ -1,16 +1,12 @@
-FROM python:3.12-slim
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+FROM medallion-pipeline-base
 
-WORKDIR /app
-
-# Copy workspace configuration
-COPY pyproject.toml uv.lock ./
-
-# Copy the specific package
+# Copy the specific package and shared core
+COPY medallion-core ./medallion-core
 COPY bronze ./bronze
 
-# Install dependencies for this package
-RUN uv sync --frozen --package bronze
+# No 'uv sync' or 'uv run' here - dependencies are already system-wide.
+# We just configure the environment to see our local packages.
+ENV PYTHONPATH=/app/bronze/src/bronze:/app/medallion-core/src
 
 EXPOSE 8001
-CMD ["uv", "run", "--package", "bronze", "python", "bronze/src/bronze/app.py"]
+CMD ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8001"]

@@ -1,8 +1,18 @@
 services:
+  # The base image builds the shared foundation and tags it locally
+  base-image:
+    build:
+      context: .
+      dockerfile: Dockerfile.base
+    image: medallion-pipeline-base
+    command: ["echo", "Base image built"]
+
   management-service:
     build:
       context: .
       dockerfile: ./management-service/Dockerfile
+    depends_on:
+      - base-image
     ports:
       - "8000:8000"
     environment:
@@ -10,51 +20,102 @@ services:
       - BRONZE_URL=http://bronze:8001/trigger
       - SILVER_URL=http://silver:8002/trigger
       - GOLD_URL=http://gold:8003/trigger
-      - API_URL=http://api:8004/status
+      - HANDOFF_URL=http://data-handoff:8006/trigger
+      - API_URL=http://api:8004/audit/summary
     volumes:
       - ./.data:/app/.data
+      - ./management-service:/app/management-service
 
   source-generator:
     build:
       context: .
       dockerfile: ./source-generator/Dockerfile
+    depends_on:
+      - base-image
     ports:
       - "8005:8005"
     volumes:
       - ./.data:/app/.data
+      - ./source-generator:/app/source-generator
+    environment:
+      - PYTHONPATH=/app/source-generator/src/source_generator
+    command: python -m uvicorn app:app --host 0.0.0.0 --port 8005 --reload --reload-dir /app/source-generator/src/source_generator
 
   bronze:
     build:
       context: .
       dockerfile: ./bronze/Dockerfile
+    depends_on:
+      - base-image
     ports:
       - "8001:8001"
     volumes:
       - ./.data:/app/.data
+      - ./bronze:/app/bronze
+      - ./medallion-core:/app/medallion-core
+    environment:
+      - PYTHONPATH=/app/bronze/src/bronze:/app/medallion-core/src
+    command: python -m uvicorn app:app --host 0.0.0.0 --port 8001 --reload --reload-dir /app/bronze/src/bronze --reload-dir /app/medallion-core/src
 
   silver:
     build:
       context: .
       dockerfile: ./silver/Dockerfile
+    depends_on:
+      - base-image
     ports:
       - "8002:8002"
     volumes:
       - ./.data:/app/.data
+      - ./silver:/app/silver
+      - ./medallion-core:/app/medallion-core
+    environment:
+      - PYTHONPATH=/app/silver/src/silver:/app/medallion-core/src
+    command: python -m uvicorn app:app --host 0.0.0.0 --port 8002 --reload --reload-dir /app/silver/src/silver --reload-dir /app/medallion-core/src
 
   gold:
     build:
       context: .
       dockerfile: ./gold/Dockerfile
+    depends_on:
+      - base-image
     ports:
       - "8003:8003"
     volumes:
       - ./.data:/app/.data
+      - ./gold:/app/gold
+      - ./medallion-core:/app/medallion-core
+    environment:
+      - PYTHONPATH=/app/gold/src/gold:/app/medallion-core/src
+    command: python -m uvicorn app:app --host 0.0.0.0 --port 8003 --reload --reload-dir /app/gold/src/gold --reload-dir /app/medallion-core/src
 
   api:
     build:
       context: .
       dockerfile: ./api/Dockerfile
+    depends_on:
+      - base-image
     ports:
       - "8004:8004"
     volumes:
       - ./.data:/app/.data
+      - ./api:/app/api
+    environment:
+      - PYTHONPATH=/app/api/src/api
+    command: python -m uvicorn app:app --host 0.0.0.0 --port 8004 --reload --reload-dir /app/api/src/api
+
+  data-handoff:
+    build:
+      context: .
+      dockerfile: ./data-handoff/Dockerfile
+    depends_on:
+      - base-image
+    ports:
+      - "8006:8006"
+    volumes:
+      - ./.data:/app/.data
+      - ./data-handoff:/app/data-handoff
+      - ./medallion-core:/app/medallion-core
+    environment:
+      - PYTHONPATH=/app/data-handoff/src/data_handoff:/app/medallion-core/src
+    command: python data-handoff/src/data_handoff/app.py

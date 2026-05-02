@@ -5,8 +5,14 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "medallion-core",
+    "deltalake>=1.5.1",
     "fastapi>=0.136.1",
     "httpx>=0.28.1",
-    "pandas>=3.0.2",
+    "duckdb>=1.1.0",
+    "pyarrow>=24.0.0",
     "uvicorn>=0.46.0",
 ]
+
+[tool.uv.sources]
+medallion-core = { workspace = true }
