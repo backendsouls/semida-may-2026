@@ -1,28 +1,19 @@
 image: node:20-slim
 
-# The 'pages' job is a special job name recognized by GitLab to deploy to GitLab Pages
 pages:
   stage: deploy
   before_script:
-    # Enable corepack to use the pnpm version specified in package.json
     - corepack enable
     - corepack prepare pnpm@latest --activate
+    - cd presentation
   script:
     - pnpm install
     - pnpm run build
-    # GitLab Pages strictly expects a folder named 'public'
+    - cd ..
     - rm -rf public
-    - mv dist public
+    - mv presentation/dist public
   artifacts:
     paths:
       - public
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-
-# Note for Custom Domain:
-# After this pipeline runs successfully:
-# 1. Go to GitLab Project Settings -> Pages.
-# 2. Click "New Domain".
-# 3. Enter: semida-may-2026.backendsouls.com
-# 4. Follow the instructions to add the DNS TXT record for verification.
-# 5. Add the CNAME record in your DNS provider pointing to your GitLab Pages server.
