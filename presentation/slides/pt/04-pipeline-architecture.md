@@ -1,13 +1,12 @@
 # Arquitetura Medallion
+
 **Qualidade de Dados Incremental**
 
-- Um padrão de design usado para organizar dados em um Lakehouse.
 - Os dados avançam pelas camadas, ficando mais limpos a cada passo.
 - **Camadas**:
     - **Bronze**: Captura de dados brutos.
     - **Silver**: "Fonte da Verdade" limpa e refinada.
-    - **Gold**: Dados agregados de performance de negócio.
-- **Objetivo**: Confiabilidade e governança aprimoradas em todo o ciclo de vida dos dados.
+    - **Gold**: Dados agregados de acordo com o negócio.
 
 --
 
