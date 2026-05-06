@@ -5,8 +5,6 @@
 
 # Delta Lake Aplicado à Arquitetura Medalhão
 
-## Viabilizando Engenharia de Dados Eficiente em Escala
-
 **Emanuel D R Sena**  
-*Taller/PayPal*  
-26 de Abril, 2026  
+*Desenvolvedor Backend*  
+05 de Maio, 2026  

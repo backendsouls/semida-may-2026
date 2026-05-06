@@ -1,6 +1,6 @@
 # About the Speaker
 
-- **Name**: [Your Name]
-- **Role**: Data Scientist / Engineer
-- **Focus**: Distributed systems and large-scale data processing.
-- **Contact**: [email@example.com] | [LinkedIn/GitHub]
+- **Name**: Emanuel D R Sena
+- **Role**: Backend Developer
+- **Focus**: Backend Development, Compilers, Data Processing
+- **Contacts**: [Github](https://github.com/backendsouls), [Gitlab](https://gitlab.com/backendsouls), [Linkedin](https://www.linkedin.com/in/backendsouls), [Youtube](https://www.youtube.com/@BackendSouls)

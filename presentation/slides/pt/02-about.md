@@ -1,6 +1,6 @@
 # Sobre o Palestrante
 
 - **Nome**: Emanuel D R Sena
-- **Cargo**: Cientista / Engenheiro de Dados
-- **Foco**: Sistemas distribuídos e processamento de dados em larga escala.
-- **Contato**: [emanuel.sena@example.com] | [LinkedIn/GitHub]
+- **Cargo**: Desenvolvedor Backend
+- **Foco**: Desenvolvimento Backend, Compiladores, Processamento de Dados
+- **Contatos**: [Github](https://github.com/backendsouls), [Gitlab](https://gitlab.com/backendsouls), [Linkedin](https://www.linkedin.com/in/backendsouls), [Youtube](https://www.youtube.com/@BackendSouls)
