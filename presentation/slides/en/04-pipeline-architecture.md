@@ -1,3 +1,16 @@
+# Medallion Architecture
+**Incremental Data Quality**
+
+- A design pattern used to organize data in a Lakehouse.
+- Data moves through layers, getting cleaner at each step.
+- **Layers**:
+    - **Bronze**: Raw data capture.
+    - **Silver**: Cleaned and Refined "Source of Truth".
+    - **Gold**: Aggregated business performance data.
+- **Goal**: Improved reliability and governance across the data lifecycle.
+
+--
+
 # Pipeline Architecture
 ## The Medallion Data Flow
 
@@ -6,7 +19,7 @@
 - **Quality**: Incremental refinement through layers.
 - **Delivery**: High-quality data for business consumers.
 
----
+--
 
 ## Data Pipeline Overview
 
@@ -41,7 +54,7 @@
 <div id="governance-bar">Metadata & Governance Layer</div>
 </div>
 
----
+--
 
 # The Bronze Layer
 **The Raw Landing Zone**
@@ -69,7 +82,7 @@
 - **Action**: A Spark job reads the JSON and writes to the Bronze table.
 - **Result**: You have a historical record of the exact JSON received, but now in a queryable, transactional table.
 
----
+--
 
 # The Silver Layer
 **The Source of Truth**
@@ -97,7 +110,7 @@
 - **Action**: Filter out nulls, convert "2024/01/01" to standard date format, and keep only the latest record.
 - **Result**: A reliable "Customer" table where each user appears exactly once.
 
----
+--
 
 # The Gold Layer
 **The Presentation Layer**
@@ -125,7 +138,7 @@
 - **Action**: Join tables and aggregate by `region` and `day`.
 - **Result**: A compact, highly optimized table that serves a "Sales by Region" chart in PowerBI instantly.
 
----
+--
 
 ## The Integrity Lifecycle
 **End-to-End Reliability**

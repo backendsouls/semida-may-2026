@@ -1,3 +1,16 @@
+# Arquitetura Medallion
+**Qualidade de Dados Incremental**
+
+- Um padrão de design usado para organizar dados em um Lakehouse.
+- Os dados avançam pelas camadas, ficando mais limpos a cada passo.
+- **Camadas**:
+    - **Bronze**: Captura de dados brutos.
+    - **Silver**: "Fonte da Verdade" limpa e refinada.
+    - **Gold**: Dados agregados de performance de negócio.
+- **Objetivo**: Confiabilidade e governança aprimoradas em todo o ciclo de vida dos dados.
+
+--
+
 # Arquitetura de Pipeline
 ## O Fluxo de Dados Medallion
 
@@ -6,7 +19,7 @@
 - **Qualidade**: Refinamento incremental através das camadas.
 - **Entrega**: Dados de alta qualidade para usuários de negócio.
 
----
+--
 
 ## Visão Geral do Pipeline
 
@@ -41,7 +54,7 @@
 <div id="governance-bar">Camada de Metadados e Governança</div>
 </div>
 
----
+--
 
 # A Camada Bronze
 **Zona de Pouso Bruta**
@@ -69,7 +82,7 @@
 - **Ação**: Um job Spark lê os JSONs e escreve na tabela Bronze.
 - **Resultado**: Você tem o registro histórico exato do que foi recebido, mas agora em uma tabela transacional e consultável.
 
----
+--
 
 # A Camada Silver
 **A Fonte da Verdade**
@@ -97,7 +110,7 @@
 - **Ação**: Filtrar nulos, converter datas para o formato padrão e manter apenas o registro mais recente.
 - **Resultado**: Uma tabela de "Clientes" confiável onde cada usuário aparece exatamente uma vez.
 
----
+--
 
 # A Camada Gold
 **A Camada de Apresentação**
@@ -125,7 +138,7 @@
 - **Ação**: Unir tabelas e agregar por `regiao` e `dia`.
 - **Resultado**: Uma tabela compacta e otimizada que serve um gráfico de "Vendas por Região" no PowerBI instantaneamente.
 
----
+--
 
 ## Ciclo de Integridade
 **Confiabilidade de Ponta a Ponta**
