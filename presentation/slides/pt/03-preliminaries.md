@@ -9,59 +9,103 @@
 ---
 
 # Transações ACID
+**A Base da Confiabilidade**
+
+- Uma **transação** é uma unidade lógica de trabalho.
+- Garante que uma série de operações seja executada como um **evento único**.
+- **A Regra de Ouro**: Ou tudo tem sucesso, ou nada acontece.
+
+--
 
 ## O que é uma Transação?
+**Sucesso vs. Falha**
 
-Uma **transação** é uma unidade lógica de trabalho que garante que uma série de operações seja executada como um evento único.
-
-- **Sucesso**: Tudo é confirmado (Commit).
-- **Falha**: Nada é aplicado (Rollback).
-- **Objetivo**: Manter a integridade e a consistência dos dados.
+- **Commit**: Todas as alterações são salvas permanentemente.
+- **Rollback**: Se qualquer parte falhar, o sistema volta ao estado original.
+- **Analogia**: Como um botão "Desfazer" que é acionado automaticamente se algo der errado.
 
 --
 
 # Conceitos ACID
+**Os Quatro Pilares**
 
-- **Atomicidade**: As transações são "tudo ou nada"; se uma parte falhar, toda a transação falha.
-- **Consistência**: As transações levam o banco de dados de um estado válido para outro, mantendo todas as regras.
-- **Isolamento**: Transações simultâneas são executadas como se fossem as únicas, evitando interferência.
-- **Durabilidade**: Uma vez confirmada, a transação permanece gravada mesmo em caso de falha do sistema.
+- **A**tomicidade
+- **C**onsistência
+- **I**solamento
+- **D**urabilidade
 
 --
 
 # Atomicidade
 **O Princípio "Tudo ou Nada"**
 
-Cada transação é tratada como uma "unidade" única, que ou tem sucesso total ou falha totalmente.
+- Cada transação é tratada como uma "unidade" única.
+- Não pode ser concluída parcialmente.
+- Se uma etapa falhar, a transação **inteira** é cancelada.
 
-**Exemplo**: Em uma transferência bancária, se o dinheiro for debitado da Conta A mas o sistema travar antes de creditar a Conta B, toda a operação é revertida para evitar que o dinheiro "desapareça".
+--
+
+## Atomicidade: Exemplo
+**A Transferência Bancária**
+
+- **Etapa 1**: Debitar R$100 da Conta A.
+- **Etapa 2**: Creditar R$100 na Conta B.
+- **O Risco**: Se o sistema travar após a Etapa 1, o dinheiro "desaparece".
+- **A Solução**: A atomicidade garante que, se a Etapa 2 falhar, a Etapa 1 é desfeita.
 
 --
 
 # Consistência
 **Mantendo as Regras**
 
-Garante que uma transação só pode levar o banco de dados de um estado válido para outro, mantendo todas as regras pré-definidas (constraints, triggers, etc.).
+- Uma transação apenas leva o banco de um **estado válido** para outro.
+- Todas as regras pré-definidas (constraints, triggers) devem ser satisfeitas.
+- Nenhum dado "ilegal" pode persistir.
 
-**Exemplo**: Uma regra de banco de dados exige que cada pedido tenha um ID de cliente válido. Se uma transação tentar inserir um pedido com um ID inexistente, o banco de dados a rejeita para manter a integridade dos dados.
+--
+
+## Consistência: Exemplo
+**Regras de Integridade**
+
+- **Regra**: Todo Pedido deve ter um ID de Cliente válido.
+- **Transação**: Tentar inserir um Pedido com um ID inexistente.
+- **Resultado**: O banco rejeita a transação para manter os dados válidos.
 
 --
 
 # Isolamento
 **Segurança em Concorrência**
 
-Determina como a integridade da transação é visível para outros usuários e sistemas. As transações são executadas como se fossem sequenciais.
+- Como a integridade da transação é visível para outros.
+- Transações são executadas como se fossem as **únicas** rodando.
+- Evita que usuários simultâneos vejam dados "pela metade".
 
-**Exemplo**: Duas pessoas tentam comprar o último ingresso para um show ao mesmo tempo. O isolamento garante que apenas uma transação tenha sucesso e a segunda veja que o ingresso não está mais disponível.
+--
+
+## Isolamento: Exemplo
+**Comprando um Ingresso**
+
+- Duas pessoas clicam em "Comprar" para o **último ingresso** ao mesmo tempo.
+- O **Isolamento** garante que apenas uma transação tenha sucesso.
+- A segunda pessoa só vê o resultado após a primeira terminar.
 
 --
 
 # Durabilidade
 **Sucesso Permanente**
 
-Garante que, uma vez confirmada a transação, ela permanecerá gravada mesmo em caso de falha do sistema (ex: queda de energia ou crash).
+- Uma vez confirmada (commit), a transação permanece gravada.
+- Mesmo que a energia caia ou o sistema trave.
+- As alterações são escritas em armazenamento **não volátil**.
 
-**Exemplo**: Após receber a confirmação de "Pagamento Bem-sucedido", o registro é armazenado em memória não volátil. Mesmo que o servidor caia um segundo depois, seu registro de pagamento está seguro e persistente.
+--
+
+## Durabilidade: Exemplo
+**A Mensagem de "Sucesso"**
+
+- Você recebe a tela de "Pagamento Bem-sucedido".
+- O servidor cai um milissegundo depois.
+- A **Durabilidade** garante que seu pagamento ainda esteja registrado quando o sistema reiniciar.
 
 ---
 
@@ -92,7 +136,7 @@ Garante que, uma vez confirmada a transação, ela permanecerá gravada mesmo em
 
 --
 
-## Parquet: Compressão
+## Parquet: Comprimindo Dados
 **Fazendo Mais com Menos**
 
 - Como as colunas guardam o mesmo tipo de dado, elas comprimem extremamente bem.
@@ -104,7 +148,6 @@ Garante que, uma vez confirmada a transação, ela permanecerá gravada mesmo em
 ## Parquet: Data Skipping
 **Não leia o que você não precisa**
 
-- Os arquivos contêm **Metadados** com valores Mín/Máx para cada coluna.
 - Os arquivos contêm **Metadados** com valores Mín/Máx para cada coluna.
 - Se você busca por `ID > 1000`, o motor pula arquivos onde o `ID Máximo` é 500.
 - **Impacto**: Aceleração dramática para consultas com filtros.
