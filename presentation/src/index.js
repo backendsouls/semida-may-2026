@@ -39,14 +39,7 @@ async function initPresentation() {
         minScale: 0.2,
         maxScale: 2.0,
         center: true,
-        slideNumber: (slide) => {
-            const h = Reveal.getIndices(slide).h + 1;
-            const v = Reveal.getIndices(slide).v + 1;
-            // Only show vertical number if it's a vertical stack or if v > 1
-            // But to follow 1.1, 1.2 precisely for vertical topics:
-            const isVertical = slide.parentElement.classList.contains('stack');
-            return isVertical ? `${h}.${v}` : `${h}`;
-        }
+        slideNumber: 'h.v'
     });
 
     const triggerAnimation = (slide) => {
@@ -128,4 +121,3 @@ function runMedallionAnimation(slide) {
     }, '-=500');
 }
 
-initPresentation();

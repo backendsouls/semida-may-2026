@@ -4,7 +4,7 @@
 - **Confiabilidade**: A Medallion Architecture garante um caminho claro e governado desde os dados brutos até os insights de negócio.
 - **Escalabilidade**: Esta abordagem fornece uma base robusta para organizações modernas orientadas a dados.
 
----
+--
 
 ## Pontos Principais
 1. Mude de "Data Swamps" para camadas Medalhão estruturadas.

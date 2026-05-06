@@ -1,5 +1,4 @@
-# Preliminares
-## Conceitos Fundamentais & Tecnologias
+# Conceitos Fundamentais
 
 - Transações ACID
 - Parquet Files
