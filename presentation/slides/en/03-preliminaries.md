@@ -5,6 +5,7 @@
 - Parquet Files
 - Delta Lake
 - Medallion Architecture
+- Open Ecosystem
 
 ---
 
@@ -209,57 +210,13 @@
 
 ---
 
-## Medallion Architecture: The Flow
-**Incremental Quality**
+## Medallion Architecture
+**Incremental Data Quality**
 
 - A design pattern used to organize data in a Lakehouse.
 - Data moves through layers, getting cleaner at each step.
-- **Philosophy**: Don't delete; refine.
-
---
-
-## The Bronze Layer
-**The Raw Landing Zone**
-
-- **Data**: "As-is" from the source systems.
-- **Goal**: Capture everything with zero data loss.
-- **Format**: Usually Delta/Parquet with full history.
-- **Usage**: Retrying logic or full reprocessing.
-
---
-
-## The Silver Layer
-**The Source of Truth**
-
-- **Processing**: Filtered, cleaned, and deduplicated.
-- **Integrity**: Enforced schemas and data quality gates.
-- **Goal**: A consistent, reliable view of the enterprise.
-- **Usage**: Ad-hoc analysis and data science.
-
---
-
-## The Gold Layer
-**The Presentation Layer**
-
-- **Processing**: Highly aggregated and business-oriented.
-- **Structure**: Often Star Schemas or flattened "Silver Bullet" tables.
-- **Goal**: Maximum performance for BI and Dashboards.
-- **Usage**: PowerBI, Tableau, and Executive Reports.
-
---
-
-## Medallion: Traceability
-**From KPI to Raw Data**
-
-- You can trace a number in a Gold report back to its origin in Bronze.
-- **Lineage**: Clear understanding of how data was transformed.
-- **Confidence**: High trust in business metrics.
-
---
-
-## Medallion: Governance
-**Security at Every Step**
-
-- Apply different access rules to each layer.
-- **Example**: Only Data Engineers see Bronze; Analysts see Silver; Business users see Gold.
-- **Compliance**: Easier to manage PII (Personal Information) across layers.
+- **Layers**:
+    - **Bronze**: Raw data capture.
+    - **Silver**: Cleaned and Refined "Source of Truth".
+    - **Gold**: Aggregated business performance data.
+- **Goal**: Improved reliability and governance across the data lifecycle.

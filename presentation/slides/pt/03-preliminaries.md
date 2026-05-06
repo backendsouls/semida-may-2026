@@ -5,6 +5,7 @@
 - Parquet Files
 - Delta Lake
 - Medallion Architecture
+- Ecossistema Aberto
 
 ---
 
@@ -209,57 +210,13 @@
 
 ---
 
-## Medallion Architecture: O Fluxo
-**Qualidade Incremental**
+## Medallion Architecture
+**Qualidade de Dados Incremental**
 
 - Um padrão de design usado para organizar dados em um Lakehouse.
 - Os dados avançam pelas camadas, ficando mais limpos a cada passo.
-- **Filosofia**: Não apague; refine.
-
---
-
-## A Camada Bronze
-**Zona de Pouso Bruta**
-
-- **Dados**: "Como estão" nos sistemas de origem.
-- **Objetivo**: Capturar tudo com zero perda de dados.
-- **Formato**: Geralmente Delta/Parquet com histórico completo.
-- **Uso**: Retentativa de lógica ou reprocessamento total.
-
---
-
-## A Camada Silver
-**A Fonte da Verdade**
-
-- **Processamento**: Filtrado, limpo e deduplicado.
-- **Integridade**: Esquemas impostos e travas de qualidade.
-- **Objetivo**: Uma visão consistente e confiável da empresa.
-- **Uso**: Análises ad-hoc e ciência de dados.
-
---
-
-## A Camada Gold
-**A Camada de Apresentação**
-
-- **Processamento**: Altamente agregado e orientado ao negócio.
-- **Estrutura**: Geralmente Star Schemas ou tabelas "Silver Bullet".
-- **Objetivo**: Performance máxima para BI e Dashboards.
-- **Uso**: PowerBI, Tableau e Relatórios Executivos.
-
---
-
-## Medallion: Rastreabilidade
-**Do KPI ao Dado Bruto**
-
-- Você pode rastrear um número em um relatório Gold até sua origem na Bronze.
-- **Linhagem**: Entendimento claro de como o dado foi transformado.
-- **Confiança**: Alta credibilidade nas métricas de negócio.
-
---
-
-## Medallion: Governança
-**Segurança em Cada Passo**
-
-- Aplique regras de acesso diferentes para cada camada.
-- **Exemplo**: Engenheiros veem a Bronze; Analistas a Silver; Diretores a Gold.
-- **Compliance**: Mais fácil gerenciar dados sensíveis (LGPD/GDPR).
+- **Camadas**:
+    - **Bronze**: Captura de dados brutos.
+    - **Silver**: "Fonte da Verdade" limpa e refinada.
+    - **Gold**: Dados agregados de performance de negócio.
+- **Objetivo**: Confiabilidade e governança aprimoradas em todo o ciclo de vida dos dados.
