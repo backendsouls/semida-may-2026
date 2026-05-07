@@ -13,10 +13,8 @@
 # Arquitetura de Pipeline
 ## O Fluxo de Dados Medalhão
 
-- **Ingestão**: Batch e Streaming
-- **Processamento**: Log de Transações do Delta Lake
-- **Qualidade**: Refinamento incremental através das camadas
-- **Entrega**: Dados de alta qualidade para usuários de negócio
+- O objetivo é entregar dados em **Batch e Streaming** de alta qualidade para usuários de negócio
+- Essa entrega é  feita via refinamento incremental através das camadas e do uso do **Delta Lake** em cada camada
 
 --
 
@@ -56,93 +54,35 @@
 --
 
 # A Camada Bronze
-**Zona de Pouso Bruta**
 
-- **Objetivo**: Manter um histórico fiel dos dados de origem.
-- **Formato**: Parquet com metadados Delta Lake
-- **Operações**: Ingestão apenas de anexação (append-only), captura de dados brutos
-- **Filosofia**: Zero perda de dados; mantenha "como está"
+**O Coração Histórico do Lakehouse**
 
---
-
-## Dinâmica Bronze
-**Confiabilidade Transacional**
-
-- **Problema**: Falhas na ingestão deixam arquivos parciais corrompidos
-- **A Solução**: As **Transações ACID** do Delta garantem ingestão "tudo ou nada"
-- **Eficiência**: Dados são gravados em **Parquet** imediatamente, prontos para leitura rápida nas camadas seguintes
-
---
-
-## Exemplo Bronze
-**Ingestão de Logs**
-
-- **Fonte**: 1.000 arquivos JSON vindos de uma API.
-- **Ação**: Um job Spark lê os JSONs e escreve na tabela Bronze
-- **Resultado**: Você tem o registro histórico exato do que foi recebido, mas agora em uma tabela transacional e consultável
+- Captura fiel dos dados de origem sem transformações com zero perda de dados
+- Se o processo falhar, o Delta Lake evita que arquivos parciais ou corrompidos cheguem à camada
+- Transforma dados brutos e desestruturados em tabelas Parquet transacionais, prontas para consultas
 
 --
 
 # A Camada Silver
-**A Fonte da Verdade**
+**A Fonte da Verdade Refinada**
 
-- **Objetivo**: Fornecer uma visão limpa, consistente e unificada.
-- **Operações**: Deduplicação, imposição de esquema e limpeza
-- **Integridade**: Portões de qualidade para filtrar dados "ruins".
-- **Uso**: Camada principal para Ciência de Dados e análises ad-hoc
-
---
-
-## Dinâmica Silver
-**Eficiência Colunar**
-
-- **Problema**: Processar bilhões de linhas para limpeza é lento e caro.
-- **A Solução**: O **Parquet** permite ler apenas as colunas necessárias (ex: `user_id`, `timestamp`) para a deduplicação
-- **Benefício**: Redução de 60-80% nos custos de I/O durante transformações complexas
-
---
-
-## Exemplo Silver
-**Deduplicação de Clientes**
-
-- **Entrada**: Tabela Bronze com múltiplas atualizações para o mesmo ID de Usuário
-- **Ação**: Filtrar nulos, converter datas para o formato padrão e manter apenas o registro mais recente
-- **Resultado**: Uma tabela de "Clientes" confiável onde cada usuário aparece exatamente uma vez
+- Transforma os dados brutos da Bronze em uma visão limpa, aplicando limpeza de dados
+- Utiliza o poder do Parquet para ler apenas as colunas essenciais durante o processamento
+- Implementa a imposição de esquema para garantir que dados inconsistentes não avancem
 
 --
 
 # A Camada Gold
-**A Camada de Apresentação**
+**Ouro Lapidado para Decisões de Negócio**
 
-- **Objetivo**: Otimizada para performance de leitura e lógica de negócio
-- **Estrutura**: Modelada em Star Schema ou tabelas de negócio "Silver Bullet"
-- **Consumidores**: PowerBI, Tableau e Dashboards Executivos.
-- **Confiabilidade**: O Schema Enforcement garante que o BI nunca quebre
-
---
-
-## Dinâmica Gold
-**Performance em Escala**
-
-- **Problema**: Dashboards precisam de respostas rápidas em datasets massivos
-- **A Solução**: Metadados do **Delta Lake** (Z-Ordering) + **Parquet** (Varredura Colunar)
-- **Benefício**: O motor pula arquivos irrelevantes, lendo apenas a fatia exata de dados necessária para o relatório
-
---
-
-## Exemplo Gold
-**Dashboard de Vendas Diárias**
-
-- **Entrada**: Tabelas Silver de "Pedidos" e "Produtos"
-- **Ação**: Unir tabelas e agregar por `regiao` e `dia`
-- **Resultado**: Uma tabela compacta e otimizada que serve um gráfico de "Vendas por Região" no PowerBI instantaneamente
+- Camada final otimizada para leitura e modelagem de negócio
+- Transforma dados complexos em visões simplificadas e pré-agregadas (ex: Vendas por Região e Dia), proporcionando respostas claras para volumes massivos de dados
 
 --
 
 ## Ciclo de Integridade
 **Confiabilidade de Ponta a Ponta**
 
-1. **Bronze**: O ACID garante que os dados brutos sejam sempre consistentes
-2. **Silver**: O formato colunar garante que as transformações sejam rápidas
-3. **Gold**: O Schema Enforcement garante estabilidade para o BI.
-- **Conclusão**: A velocidade de um Warehouse com a flexibilidade de um Data Lake
+- **Bronze**: O ACID garante que os dados brutos sejam sempre consistentes
+- **Silver**: O formato colunar garante que as transformações sejam rápidas
+- **Gold**: O Schema Enforcement garante estabilidade para o consumidor
