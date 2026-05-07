@@ -3,8 +3,11 @@
     <span onclick="switchLanguage('pt')">PT</span>
 </div>
 
-# Applied Delta Lake to Medallion Architecture
+## Delta Lake Applied to Medallion Architecture
 
-**Emanuel D R Sena**  
+<br>
+<br>
+
+**Emanuel D. R. Sena**  
 *Backend Developer*  
-May 05, 2026
+May 07, 2026  

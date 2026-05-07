@@ -1,12 +1,13 @@
 # References
-## Bibliography & Further Reading
+
+## Bibliography and Further Reading
 
 Explore the foundational research and official guides that power the Lakehouse movement.
 
 - **Academic Papers**
 - **Official Documentation**
-- **Books & Guides**
-- **Ecosystem Resources**
+- **Books and Guides**
+- **Ecosystem and Tools**
 
 --
 
@@ -15,7 +16,7 @@ Explore the foundational research and official guides that power the Lakehouse m
 
 - **Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores** (Armbrust et al., VLDB 2020)
 - **Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Machine Learning** (Armbrust et al., CIDR 2021)
-- **Dremel: Interactive Analysis of Web-Scale Datasets** (Melnik et al., VLDB 2010) - *The inspiration for Parquet.*
+- **Dremel: Interactive Analysis of Web-Scale Datasets** (Melnik et al., VLDB 2010) - *The inspiration for the Parquet format.*
 
 --
 
@@ -28,7 +29,7 @@ Explore the foundational research and official guides that power the Lakehouse m
 
 --
 
-# Books & Deep Dives
+# Books and Deep Dives
 **Expert Knowledge**
 
 - **"Delta Lake: The Definitive Guide"** (Chambers & Zaharia, O'Reilly Media)
@@ -37,7 +38,7 @@ Explore the foundational research and official guides that power the Lakehouse m
 
 --
 
-# Ecosystem & Tools
+# Ecosystem and Tools
 **Integrations**
 
 - **DuckDB & Delta Lake**: [duckdb.org/docs/extensions/delta](https://duckdb.org/docs/extensions/delta)

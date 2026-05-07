@@ -1,29 +1,25 @@
-# Preliminaries
-## Core Concepts & Technologies
+# Fundamental Concepts
 
 - ACID Transactions
 - Parquet Files
 - Delta Lake
-- Medallion Architecture
-- Open Ecosystem
 
 ---
 
-# ACID Transactions
+# Transactions
 **The Foundation of Reliability**
 
 - A **transaction** is a logical unit of work.
-- It ensures that a series of operations are executed as a **single event**.
-- **The Golden Rule**: Either everything succeeds, or nothing happens.
+- Ensures that a series of operations is executed as a **single event**.
 
 --
 
-## What is a Transaction?
+## Commit and Rollback 
+
 **Success vs. Failure**
 
 - **Commit**: All changes are permanently saved.
-- **Rollback**: If any part fails, the system reverts to the original state.
-- **Analogy**: Like an "Undo" button that automatically triggers if something goes wrong.
+- **Rollback**: If any part fails, the system returns to the original state.
 
 --
 
@@ -41,169 +37,94 @@
 **The "All or Nothing" Principle**
 
 - Each transaction is treated as a single "unit".
-- It cannot be partially completed.
-- If one step fails, the **entire** transaction is cancelled.
-
---
-
-## Atomicity: Example
-**The Bank Transfer**
-
-- **Step 1**: Debit $100 from Account A.
-- **Step 2**: Credit $100 to Account B.
-- **The Risk**: If the system crashes after Step 1, money "disappears".
-- **The Fix**: Atomicity ensures that if Step 2 fails, Step 1 is undone.
+- It cannot be partially completed. If a step fails, the **entire** transaction is cancelled.
 
 --
 
 # Consistency
 **Maintaining the Rules**
 
-- A transaction only moves the database from one **valid state** to another.
+- A transaction always takes the system from one **valid state** to another **valid state**.
 - All predefined rules (constraints, triggers) must be satisfied.
-- No "illegal" data is allowed to persist.
-
---
-
-## Consistency: Example
-**Data Integrity Rules**
-
-- **Rule**: Every Order must have a valid Customer ID.
-- **Transaction**: Try to insert an Order with a non-existent ID.
-- **Result**: The database rejects the transaction to keep the data valid.
 
 --
 
 # Isolation
 **Concurrent Safety**
 
-- How transaction integrity is visible to others.
-- Transactions are executed as if they were the **only ones** running.
+- Transactions are executed in independent contexts (memory, threads).
 - Prevents concurrent users from seeing "half-finished" data.
-
---
-
-## Isolation: Example
-**Buying a Ticket**
-
-- Two people click "Buy" for the **last ticket** at the exact same time.
-- **Isolation** ensures that only one transaction succeeds.
-- The second person only sees the result after the first one is finished.
 
 --
 
 # Durability
 **Permanent Success**
 
-- Once a transaction is committed, it stays committed.
-- Even if the power goes out or the system crashes.
-- Changes are written to **non-volatile** storage.
-
---
-
-## Durability: Example
-**The "Success" Message**
-
-- You receive a "Payment Successful" screen.
-- The server crashes a millisecond later.
-- **Durability** guarantees that your payment is still recorded when the system restarts.
+- Once confirmed (commit), the transaction remains recorded. Changes are written to **non-volatile** storage.
 
 ---
 
 ## Parquet: Row vs Column
 **The Foundation of Performance**
 
-- **Row-Based (CSV/JSON)**: Data is stored record by record.
-- **Column-Based (Parquet)**: Data is stored column by column.
-- **Analogy**: Instead of reading the whole book to find one word, you just look at the specific page.
+- Column-based files (Parquet) are now stored in a column-partitioned way.
+
+- Unlike CSVs which are row-based, where data is stored with one record per row.
 
 --
 
-## Why Columnar Matters?
+## Why does the columnar format matter?
 **Efficiency at Scale**
 
 - Analytical queries (OLAP) usually focus on a subset of columns.
-- **I/O Reduction**: Only the requested columns are fetched from storage.
-- **Memory Efficiency**: Less data to process means faster computations.
+- Only requested columns are fetched from disk, thus less data to process which means faster calculations.
 
 --
 
-## Parquet: The Sales Example
-**Visualizing the Difference**
-
-- **Query**: `SELECT SUM(amount) FROM sales`
-- **CSV**: Reads Name, Date, ID, and **Amount** for every row.
-- **Parquet**: Directly jumps to the **Amount** column and ignores the rest.
-
---
-
-## Parquet: Compression
+## Parquet: Compressing Data
 **Doing More with Less**
 
 - Since columns store the same type of data, they compress extremely well.
-- **Snappy/GZIP**: Specialized algorithms reduce the storage footprint by up to 75%.
-- **Savings**: Lower cloud storage costs and faster network transfers.
+- Specialized algorithms like Snappy reduce space by up to 75%.
 
 --
 
 ## Parquet: Data Skipping
-**Don't Read What You Don't Need**
+**Don't read what you don't need**
 
 - Files contain **Metadata** with Min/Max values for each column.
-- If you search for `ID > 1000`, the engine skips files where `Max ID` is 500.
-- **Impact**: Dramatic speedup for filtered queries.
+- If you search for `ID > 1000`, the engine skips files where the `Max ID` is 500.
+- Dramatic acceleration for queries with filters.
 
 ---
 
 ## Delta Lake: The Transaction Log
 **The Brain of the Table**
 
-- Every change is recorded in an ordered **JSON log**.
-- Readers use the log to see a consistent snapshot of the data.
-- **Result**: No more corrupted files or partial results from failed jobs.
-
---
-
-## Delta Lake: ACID Reliability
-**Enterprise-Grade Storage**
-
-- **Atomicity**: Writes are "all or nothing".
-- **Consistency**: Data matches the expected schema.
-- **Isolation**: Concurrent reads/writes don't interfere.
-- **Durability**: Data is safely stored in the cloud.
+- Every change is recorded in an ordered **JSON log**
+- Readers use the log to see a consistent snapshot of data
 
 --
 
 ## Delta Lake: Time Travel
 **The "Undo" Button**
 
-- You can query the state of a table as it was at a specific version or timestamp.
-- `VERSION AS OF 5`
-- `TIMESTAMP AS OF '2024-01-01'`
-
---
-
-## Time Travel: Use Cases
-**Why Versioning Matters**
-
-- **Auditing**: See exactly what changed and who changed it.
-- **ML Reproducibility**: Train models on the exact same data version.
-- **Rollback**: Instantly recover from accidental deletions or bad logic.
+- You can query the state of a table at a specific version or date
+- You can use version `VERSION AS OF 5` or time `TIMESTAMP AS OF '2024-01-01'`
 
 --
 
 ## Delta Lake: Schema Enforcement
 **Keeping the Lake Clean**
 
-- Automatically rejects data that doesn't match the table's schema.
-- Prevents "Data Swamps" where messy data breaks downstream apps.
-- **Safety First**: Your BI tools will never crash due to unexpected columns.
+- Automatically rejects data that doesn't match the table schema
+- Prevents "Data Swamp" that breaks downstream apps
+
 
 --
 
 ## Delta Lake: Schema Evolution
-**Growing with Your Business**
+**Growing with your Business**
 
-- Business requirements change; your tables should too.
-- Safely add new columns without rewriting the entire dataset.
-- **Flexibility**: Migrate schemas forward while maintaining compatibility.
+- Business requirements change; your tables must change too
+- Safely add new columns without rewriting the entire dataset
