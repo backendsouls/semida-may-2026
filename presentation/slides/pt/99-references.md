@@ -24,7 +24,7 @@ Explore a pesquisa fundamental e os guias oficiais que impulsionam o movimento L
 **Guias de Implementação**
 
 - **Documentação do Delta Lake**: [delta.io/docs](https://delta.io/docs/)
-- **Boas Práticas da Arquitetura Medalhão**: [databricks.com/glossary/medallion-architecture](https://www.databricks.com/glossary/medallion-architecture)
+- **Boas Práticas da Arquitetura Medallion**: [databricks.com/glossary/medallion-architecture](https://www.databricks.com/glossary/medallion-architecture)
 - **Projeto Apache Parquet**: [parquet.apache.org](https://parquet.apache.org/)
 
 --

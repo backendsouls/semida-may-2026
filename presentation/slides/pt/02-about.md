@@ -1,9 +1,9 @@
 #  Emanuel D. R. Sena
 
-- **Cargo**: Desenvolvedor Backend
-- **Foco**: Desenvolvimento Backend, Compiladores, Processamento de Dados
-
 <br>
+
+Desenvolvedor Backend no PayPal. Mas possuo interesses em Compiladores e Processamento de Dados
+
 <br>
 <br>
 

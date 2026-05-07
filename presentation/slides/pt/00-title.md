@@ -3,11 +3,11 @@
     <span class="active" onclick="switchLanguage('pt')">PT</span>
 </div>
 
-## Delta Lake Aplicado à Arquitetura Medalhão
+## Delta Lake Aplicado à Arquitetura Medallion
 
 <br>
 <br>
 
 **Emanuel D. R. Sena**  
 *Desenvolvedor Backend*  
-05 de Maio, 2026  
+07 de Maio, 2026  
